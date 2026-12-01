@@ -7,17 +7,17 @@ class CadastroUsuarioView(ft.View):
         super().__init__()
         self.pagina = pagina
         self.route = "/cadastro"
-        self.bgcolor = "#FFF8F0"
+        self.bgcolor = "#FFFDF7"
         self.horizontal_alignment = "center"
         self.vertical_alignment = "center"
 
-        titulo = ft.Text(value="CADASTRO DE USUÁRIO", size=25, weight=ft.FontWeight.BOLD, color="#8B4513")
-        self.campo_nome = ft.TextField(label="Nome", width=320, border_radius=10)
-        self.campo_email = ft.TextField(label="E-mail", width=320, border_radius=10)
-        self.campo_senha = ft.TextField(label="Senha", width=320, border_radius=10, password=True, can_reveal_password=True)
+        titulo = ft.Text(value="CADASTRO DE USUÁRIO", size=25, weight=ft.FontWeight.BOLD, color="#4A3525")
+        self.campo_nome = ft.TextField(label="Nome", width=320, border_radius=10, border_color = "#D6C7B2")
+        self.campo_email = ft.TextField(label="E-mail", width=320, border_radius=10, border_color = "#D6C7B2")
+        self.campo_senha = ft.TextField(label="Senha", width=320, border_radius=10, password=True, can_reveal_password=True, border_color = "#D6C7B2")
 
-        botao_cadastrar = ft.Button(content="Cadastrar", width=320, on_click=self.cadastrar)
-        voltar_login = ft.Button(content="Voltar para Login", width=320, on_click=lambda e: self.pagina.navigate("/login"))
+        botao_cadastrar = ft.Button(content="Cadastrar", width=320, on_click=self.cadastrar, color="#C88A55", bgcolor = "#FFF8F0")
+        voltar_login = ft.Button(content="Voltar para Login", width=320, on_click=lambda e: self.pagina.navigate("/login"),color="#C88A55",bgcolor = "#FFF8F0")
 
         self.controls = [titulo, self.campo_nome, self.campo_email, self.campo_senha, botao_cadastrar, voltar_login]
 

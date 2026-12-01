@@ -8,20 +8,20 @@ class IngredienteUsuarioView(ft.View):
         super().__init__()
         self.pagina = pagina
         self.route = "/ingredientes"
-        self.bgcolor = "#FFF8F0"
+        self.bgcolor = "#EDF4FA"
         self.horizontal_alignment = "center"
 
         dados_usuario = pagina.session.store.get("usuario_logado") or {}
         self.id_usuario = dados_usuario.get("id_usuario")
 
-        titulo = ft.Text(value="Ingredientes da Receita", size=28, weight=ft.FontWeight.BOLD, color="#8B4513")
+        titulo = ft.Text(value="Ingredientes da Receita", size=28, weight=ft.FontWeight.BOLD, color="#244E78")
         self.receitas_cache = Receita().recuperar(self.id_usuario)
         opcoes = [ft.DropdownOption(key=str(r["id_receita"]), text=r["nome_receita"]) for r in self.receitas_cache]
 
-        self.receita = ft.Dropdown(label="Receita", width=350, options=opcoes, on_select=self.atualizar_lista)
-        self.nome = ft.TextField(label="Ingrediente", width=350)
-        self.quantidade = ft.TextField(label="Quantidade (ex: 2 xícaras)", width=350)
-        botao_add = ft.Button(content="Adicionar Ingrediente", on_click=self.adicionar)
+        self.receita = ft.Dropdown(label="Receita", width=350, options=opcoes, on_select=self.atualizar_lista, border_color = "#A7C4DF")
+        self.nome = ft.TextField(label="Ingrediente", width=350, border_color = "#A7C4DF")
+        self.quantidade = ft.TextField(label="Quantidade (ex: 2 xícaras)", width=350, border_color = "#A7C4DF")
+        botao_add = ft.Button(content="Adicionar Ingrediente", on_click=self.adicionar, color = "#3B76B0", bgcolor = "#EDF4FA")
         self.lista = ft.Column(horizontal_alignment="center")
 
         self.controls = [titulo, self.receita, self.nome, self.quantidade, botao_add, self.lista]

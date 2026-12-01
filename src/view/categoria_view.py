@@ -7,12 +7,12 @@ class CategoriaUsuarioView(ft.View):
         super().__init__()
         self.pagina = pagina
         self.route = "/categoria"
-        self.bgcolor = "#FFF8F0"
+        self.bgcolor = "#FFF1E6"
         self.horizontal_alignment = "center"
 
-        titulo = ft.Text(value="Categorias", size=28, weight=ft.FontWeight.BOLD, color="#8B4513")
-        self.texto_cadastrar = ft.TextField(label="Nova Categoria", width=300, border_radius=10)
-        botao_salvar = ft.Button(content="Salvar", on_click=self.cadastrar_categoria)
+        titulo = ft.Text(value="Categorias", size=28, weight=ft.FontWeight.BOLD, color="#B85028")
+        self.texto_cadastrar = ft.TextField(label="Nova Categoria", width=300, border_radius=10, border_color = "#E8B89A")
+        botao_salvar = ft.Button(content="Salvar", on_click=self.cadastrar_categoria, color = "#D96B43", bgcolor = "#FFF1E6")
 
         self.coluna_categorias = ft.Column(horizontal_alignment="center")
         self.controls = [

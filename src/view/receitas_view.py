@@ -7,13 +7,13 @@ class ReceitaUsuarioView(ft.View):
         super().__init__()
         self.pagina = pagina
         self.route = "/receitas"
-        self.bgcolor = "#FFF8F0"
+        self.bgcolor = "#FFFBE6"
         self.horizontal_alignment = "center"
 
         dados_usuario = pagina.session.store.get("usuario_logado") or {}
         self.id_usuario = dados_usuario.get("id_usuario")
 
-        titulo = ft.Text(value="Minhas Receitas", size=28, weight=ft.FontWeight.BOLD, color="#8B4513")
+        titulo = ft.Text(value="Minhas Receitas", size=28, weight=ft.FontWeight.BOLD, color="#8A6212")
         self.lista_receitas = []
 
         tabela = ft.DataTable(

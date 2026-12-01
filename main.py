@@ -1,6 +1,6 @@
 import flet as ft
 from src.view.login_usuario_view import LoginUsuarioView
-from src.view.cadastro_usuario_view import CadastroUsuarioView
+from src.view.cadastro_usuario import CadastroUsuarioView
 from src.view.principal_usuario_view import PrincipalUsuarioView
 from src.view.categoria_view import CategoriaUsuarioView
 from src.view.add_receita_view import AddReceitaUsuarioView

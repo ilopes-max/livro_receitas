@@ -1,6 +1,6 @@
 import flet as ft
 from src.model.receita_model import Receita
-from src.model.ingrediente_model import Ingrediente
+from src.model.indrediente_model import Ingrediente
 
 
 class IngredienteUsuarioView(ft.View):
@@ -18,7 +18,7 @@ class IngredienteUsuarioView(ft.View):
         self.receitas_cache = Receita().recuperar(self.id_usuario)
         opcoes = [ft.DropdownOption(key=str(r["id_receita"]), text=r["nome_receita"]) for r in self.receitas_cache]
 
-        self.receita = ft.Dropdown(label="Receita", width=350, options=opcoes, on_change=self.atualizar_lista)
+        self.receita = ft.Dropdown(label="Receita", width=350, options=opcoes, on_select=self.atualizar_lista)
         self.nome = ft.TextField(label="Ingrediente", width=350)
         self.quantidade = ft.TextField(label="Quantidade (ex: 2 xícaras)", width=350)
         botao_add = ft.Button(content="Adicionar Ingrediente", on_click=self.adicionar)

@@ -17,3 +17,4 @@ class PrincipalUsuarioView(ft.View):
         subtitulo = ft.Text(value="Use a barra inferior para navegar entre categorias, receitas e ingredientes.", size=16,color="#4A3525")
 
         self.controls = [titulo, subtitulo]
+    

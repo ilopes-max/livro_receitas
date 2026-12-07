@@ -6,6 +6,7 @@ from src.view.categoria_view import CategoriaUsuarioView
 from src.view.add_receita_view import AddReceitaUsuarioView
 from src.view.receitas_view import ReceitaUsuarioView
 from src.view.ingrediente_view import IngredienteUsuarioView
+from src.view.receita_aleatoria_view import ReceitaAleatoriaView
 
 
 def main(pagina: ft.Page):
@@ -20,9 +21,10 @@ def main(pagina: ft.Page):
             2: "/add_receitas",
             3: "/receitas",
             4: "/ingredientes",
-            5: "/login",
+            5: "/receita-aleatoria",
+            6: "/login",
         }
-        if item_clicado == 5:
+        if item_clicado == 6:
             pagina.session.store.remove("usuario_logado")
         pagina.navigate(rotas_nav.get(item_clicado, "/principal"))
 
@@ -33,12 +35,13 @@ def main(pagina: ft.Page):
             ft.NavigationBarDestination(icon=ft.Icons.ADD_CIRCLE_OUTLINE, label="Adicionar Receita"),
             ft.NavigationBarDestination(icon=ft.Icons.MENU_BOOK, label="Receitas"),
             ft.NavigationBarDestination(icon=ft.Icons.KITCHEN, label="Ingredientes"),
+            ft.NavigationBarDestination(icon=ft.Icons.ALL_INCLUSIVE, label="Receita Aleatoria"),
             ft.NavigationBarDestination(icon=ft.Icons.LOGOUT, label="Sair"),
         ],
         on_change=navegacao,
     )
 
-    def roteamento(e=None):
+    def roteamento(e=None, id_usuario=None):
         pagina.views.clear()
 
         if pagina.route == "/cadastro":
@@ -65,6 +68,12 @@ def main(pagina: ft.Page):
             tela = IngredienteUsuarioView(pagina)
             tela.navigation_bar = barra_navegacao
             pagina.views.append(tela)
+        elif pagina.route == "/receita-aleatoria":
+            tela = ReceitaAleatoriaView(pagina)
+            tela.navigation_bar = barra_navegacao
+            pagina.views.append(tela)
+
+            
 
         pagina.update()
 

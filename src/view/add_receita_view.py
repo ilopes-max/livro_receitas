@@ -8,20 +8,20 @@ class AddReceitaUsuarioView(ft.View):
         super().__init__()
         self.pagina = pagina
         self.route = "/add_receitas"
-        self.bgcolor = "#EDF6F2"
+        self.bgcolor = "#f7d5ee"
         self.horizontal_alignment = "center"
 
         dados_usuario = pagina.session.store.get("usuario_logado") or {}
         self.id_usuario = dados_usuario.get("id_usuario")
 
-        titulo = ft.Text(value="Adicionar Receita", size=28, weight=ft.FontWeight.BOLD, color="#2A6F4E")
-        self.nome = ft.TextField(label="Nome da Receita", width=400, border_radius=10, border_color ="#A3C9B6" )
-        self.instrucoes = ft.TextField(label="Modo de Preparo", multiline=True, min_lines=3, max_lines=6, width=400, border_radius=10, border_color ="#A3C9B6")
+        titulo = ft.Text(value="Adicionar Receita", size=28, weight=ft.FontWeight.BOLD, color="#66004d")
+        self.nome = ft.TextField(label="Nome da Receita", width=400, border_radius=10, border_color ="#e16ac4" )
+        self.instrucoes = ft.TextField(label="Modo de Preparo", multiline=True, min_lines=3, max_lines=6, width=400, border_radius=10, border_color ="#e16ac4")
 
         opcoes = [ft.DropdownOption(key=str(c["id_categoria"]), text=c["nome_categoria"]) for c in Categoria().recuperar() ]
-        self.categoria = ft.Dropdown(label="Categoria", width=400, options=opcoes, border_color = "#A3C9B6")
+        self.categoria = ft.Dropdown(label="Categoria", width=400, options=opcoes, border_color = "#e16ac4")
 
-        botao_add = ft.Button(content="Salvar Receita", width=200, on_click=self.add, color="#3B8C66", bgcolor = "#EDF6F2")
+        botao_add = ft.Button(content="Salvar Receita", width=200, on_click=self.add, color="#990073", bgcolor = "#f7d5ee")
         self.controls = [titulo, self.nome, self.instrucoes, self.categoria, botao_add]
 
     def add(self, e):

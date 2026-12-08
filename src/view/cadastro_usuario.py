@@ -16,8 +16,8 @@ class CadastroUsuarioView(ft.View):
         self.campo_email = ft.TextField(label="E-mail", width=320, border_radius=10, border_color = "#D6C7B2")
         self.campo_senha = ft.TextField(label="Senha", width=320, border_radius=10, password=True, can_reveal_password=True, border_color = "#D6C7B2")
 
-        botao_cadastrar = ft.Button(content="Cadastrar", width=320, on_click=self.cadastrar, color="#C88A55", bgcolor = "#FFF8F0")
-        voltar_login = ft.Button(content="Voltar para Login", width=320, on_click=lambda e: self.pagina.navigate("/login"),color="#C88A55",bgcolor = "#FFF8F0")
+        botao_cadastrar = ft.Button(content="Cadastrar", width=320, on_click=self.cadastrar, color="#835930", bgcolor = "#FFF8F0")
+        voltar_login = ft.Button(content="Voltar para Login", width=320, on_click=lambda e: self.pagina.navigate("/login"),color="#835930",bgcolor = "#FFF8F0")
 
         self.controls = [titulo, self.campo_nome, self.campo_email, self.campo_senha, botao_cadastrar, voltar_login]
 

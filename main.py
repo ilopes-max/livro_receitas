@@ -10,11 +10,15 @@ from src.view.receita_aleatoria_view import ReceitaAleatoriaView
 
 
 def main(pagina: ft.Page):
+    # Configura o título e o tema da aplicação
     pagina.title = "Livro de Receitas"
     pagina.theme_mode = ft.ThemeMode.LIGHT
 
     def navegacao(componente):
+        # Identifica qual opção da barra de navegação foi selecionada
         item_clicado = componente.control.selected_index
+
+        # Relaciona cada botão com uma tela do sistema
         rotas_nav = {
             0: "/principal",
             1: "/categoria",
@@ -24,10 +28,14 @@ def main(pagina: ft.Page):
             5: "/receita-aleatoria",
             6: "/login",
         }
+
+        # Remove os dados do usuário ao sair da conta
         if item_clicado == 6:
             pagina.session.store.remove("usuario_logado")
+
         pagina.navigate(rotas_nav.get(item_clicado, "/principal"))
 
+    # Cria a barra de navegação do sistema
     barra_navegacao = ft.NavigationBar(
         destinations=[
             ft.NavigationBarDestination(icon=ft.Icons.HOME, label="Principal"),
@@ -42,8 +50,10 @@ def main(pagina: ft.Page):
     )
 
     def roteamento(e=None, id_usuario=None):
+        # Limpa a tela atual antes de abrir outra
         pagina.views.clear()
 
+        # Abre a tela correspondente à rota atual
         if pagina.route == "/cadastro":
             pagina.views.append(CadastroUsuarioView(pagina))
         elif pagina.route == "/login":
@@ -73,13 +83,16 @@ def main(pagina: ft.Page):
             tela.navigation_bar = barra_navegacao
             pagina.views.append(tela)
 
-            
-
+        # Atualiza a tela
         pagina.update()
 
+    # Define a função responsável por trocar as telas
     pagina.on_route_change = roteamento
+
+    # Carrega a primeira tela do sistema
     roteamento()
     pagina.navigate("/login")
 
 
+# Inicia a aplicação
 ft.run(main)
